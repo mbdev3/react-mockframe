@@ -1,0 +1,25 @@
+// The demo site, mockframe.matterdevelopment.com, on Cloudflare Workers (moved from Vercel on 2026-12-05).
+//
+// Static Assets only: Cloudflare serves the Vite build (src/website/dist) itself and no Worker code ever runs, so
+// requests are free and unmetered. cloudflare/_headers (copied into the build by the deploy script) carries the
+// headers Vercel used to add.
+//
+// Deploy with scripts/deploy-site.sh, never a bare `wrangler deploy` from a checkout: the script builds exactly what
+// origin/master has, in a fresh worktree.
+{
+  "name": "mockframe-site",
+  "compatibility_date": "2026-11-13",
+  "assets": {
+    "directory": "./src/website/dist",
+    // One page (index.html) and its hashed files, as on Vercel: no client-side routes to fall back to.
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths are a plain 404, like Vercel's (the build has no 404 page).
+    "not_found_handling": "none"
+  },
+  // Wrangler creates the DNS record and the certificate for this hostname on the matterdevelopment.com zone.
+  "routes": [{ "pattern": "mockframe.matterdevelopment.com", "custom_domain": true }],
+  // One public address only, so search engines never see a second copy on workers.dev.
+  "workers_dev": false,
+  "preview_urls": false,
+  "upload_source_maps": false
+}
