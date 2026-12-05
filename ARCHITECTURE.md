@@ -35,3 +35,17 @@ a Vite alias; imports the built CSS from `../package/dist/styles`.
 Vitest (jsdom) for render tests; `expectTypeOf` + `@ts-expect-error` JSX type
 tests guard the discriminated-union API. Run with
 `pnpm --filter react-mockframe test` (runtime + typecheck in one pass).
+
+## Hosting the demo site
+
+`https://mockframe.matterdevelopment.com` is the Cloudflare Worker `mockframe-site` (Static Assets only, no Worker
+code), on a Workers Custom Domain. Vercel hosted it until 2026-12-05; that project is left disabled, not deleted, and
+no longer deploys on push.
+
+- **Deploy:** `scripts/deploy-site.sh` from any checkout. It builds what GitHub's `master` has in a fresh worktree
+  (`pnpm build`), adds `cloudflare/_headers` (HSTS and `Access-Control-Allow-Origin: *`, as Vercel sent) and deploys
+  with wrangler's own login (it unsets `CLOUDFLARE_API_TOKEN`), then checks the live site. Pushing to `master` deploys
+  nothing.
+- **Config:** `wrangler.jsonc`. Unknown paths answer a plain 404, as on Vercel.
+- **Rollback:** `env -u CLOUDFLARE_API_TOKEN pnpm dlx wrangler@4.162.0 rollback --name mockframe-site`.
+- **Cost:** none: Static Assets requests are free.

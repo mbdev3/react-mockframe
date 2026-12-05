@@ -1,0 +1,8 @@
+# Response headers for the demo site on Cloudflare Static Assets. scripts/deploy-site.sh copies this file into
+# src/website/dist after the build; it is never published as a file. It lives here, outside src/website, because
+# Tailwind reads every text file under the site for class names (a word in a comment once changed the CSS).
+# What Vercel added to every static file before the move: HSTS and open CORS.
+
+/*
+  Strict-Transport-Security: max-age=63072000
+  Access-Control-Allow-Origin: *
